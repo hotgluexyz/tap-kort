@@ -1,13 +1,12 @@
 [build-system]
 requires = [
     "hatchling>=1,<2",
-    "hatch-vcs>=0.5",
 ]
 build-backend = "hatchling.build"
 
 [project]
 name = "tap-kort"
-dynamic = ["version"]
+version = "0.1.0"
 description = "Singer tap for Payfirma transactions, built with hotglue_singer_sdk."
 readme = "README.md"
 authors = [{ name = "hotglue" }]
@@ -37,7 +36,3 @@ tap-kort = "tap_kort.tap:TapKort.cli"
 test = [
     "pytest>=8",
 ]
-
-[tool.hatch.version]
-fallback-version = "0.1.0.dev0"
-source = "vcs"
