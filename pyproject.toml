@@ -1,0 +1,43 @@
+[build-system]
+requires = [
+    "hatchling>=1,<2",
+    "hatch-vcs>=0.5",
+]
+build-backend = "hatchling.build"
+
+[project]
+name = "tap-kort"
+dynamic = ["version"]
+description = "Singer tap for Payfirma transactions, built with hotglue_singer_sdk."
+readme = "README.md"
+authors = [{ name = "hotglue" }]
+keywords = [
+    "ELT",
+    "Payfirma",
+    "KORT",
+]
+classifiers = [
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+requires-python = ">=3.10"
+dependencies = [
+    "hotglue-singer-sdk>=1.0.28",
+    "requests>=2.31.0",
+    "typing-extensions>=4.5.0; python_version < '3.13'",
+]
+
+[project.scripts]
+tap-kort = "tap_kort.tap:TapKort.cli"
+
+[project.optional-dependencies]
+test = [
+    "pytest>=8",
+]
+
+[tool.hatch.version]
+fallback-version = "0.1.0.dev0"
+source = "vcs"
